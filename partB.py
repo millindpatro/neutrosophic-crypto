@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import gmpy2
 from gmpy2 import mpz
 
-from part1 import NeutrosophicInt
+from partA import NeutrosophicInt
 
 
 RAND = gmpy2.random_state(int.from_bytes(os.urandom(32), "big"))
