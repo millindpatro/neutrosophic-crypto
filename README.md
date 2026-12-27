@@ -1,5 +1,5 @@
 
-Neutrosophic Integer Arithmetic and Authenticated Diffie–Hellman Key Exchange
+# Neutrosophic Integer Arithmetic and Authenticated Diffie–Hellman Key Exchange
 
 # Part A – Neutrosophic Integer Arithmetic
 
@@ -7,9 +7,9 @@ Neutrosophic Integer Arithmetic and Authenticated Diffie–Hellman Key Exchange
 
 This program implements basic arithmetic and number-theoretic operations for Neutrosophic Integers of the form:
 
-\[
+$$
 a+bI,\quad \text{where } I^2=I
-\]
+$$
 
 The implementation is written in Python and uses the `gmpy2` library for efficient large-integer calculations.
 
@@ -17,11 +17,11 @@ The purpose of this part is to provide the mathematical operations required for 
 
 ## 2. Representation
 
-The program represents a Neutrosophic Integer \(a+bI\) using two coordinates:
+The program represents a Neutrosophic Integer $a+bI$ using two coordinates:
 
-\[
+$$
 (a,\ a+b)
-\]
+$$
 
 The following functions are used:
 
@@ -38,7 +38,7 @@ This coordinate-based approach is used throughout the implementation to perform 
 | Multiplication | Converts values into coordinates, performs component-wise multiplication, and converts the result back. |
 | GCD | Finds the GCD separately for both coordinates. |
 | Coprimality | Checks whether the corresponding coordinate GCDs satisfy the required coprimality condition. |
-| Euler's φs | Calculates Euler's totient function for both coordinates. |
+| Euler's $\varphi_s$ | Calculates Euler's totient function for both coordinates. |
 | Modular Exponentiation | Calculates powers modulo a Neutrosophic modulus using the two coordinates. |
 | Modular Inverse | Checks whether an inverse exists and calculates the inverse for both coordinates. |
 
@@ -50,15 +50,15 @@ For multiplication and GCD, the coordinate representation is used.
 
 If two Neutrosophic Integers have coordinates:
 
-\[
+$$
 A=(u_1,v_1),\quad B=(u_2,v_2)
-\]
+$$
 
 Multiplication is performed component-wise:
 
-\[
+$$
 A\times B=(u_1u_2,\ v_1v_2)
-\]
+$$
 
 The resulting coordinates are then converted back into Neutrosophic form.
 
@@ -72,17 +72,17 @@ For modular inverse, the program first checks whether the required GCD condition
 
 The program demonstrates the implemented operations using:
 
-\[
+$$
 A=12+5I
-\]
+$$
 
-\[
+$$
 B=8+3I
-\]
+$$
 
-\[
+$$
 M=11+4I
-\]
+$$
 
 These values are used to demonstrate:
 
@@ -94,13 +94,13 @@ These values are used to demonstrate:
 
 A separate example uses:
 
-\[
+$$
 C=3+2I
-\]
+$$
 
-\[
+$$
 N=7+4I
-\]
+$$
 
 to demonstrate modular inversion.
 
@@ -149,20 +149,20 @@ These include:
 
 The final verification confirms that:
 
-\[
+$$
 K_A=K_B
-\]
+$$
 
 where:
 
-- \(K_A\) is Alice's shared secret.
-- \(K_B\) is Bob's shared secret.
+- $K_A$ is Alice's shared secret.
+- $K_B$ is Bob's shared secret.
 
 The result is also compared against the direct calculation:
 
-\[
+$$
 K=g^{xy}\pmod P
-\]
+$$
 
 This confirms that both participants independently derive the same shared secret.
 
@@ -170,7 +170,7 @@ This confirms that both participants independently derive the same shared secret
 
 ### 4.1 The Attack Being Defended Against
 
-In the plain (unauthenticated) Neutrosophic Diffie–Hellman exchange of Section 3.1, an on-path adversary Eve controls the communication channel and can replace Alice's value \(A_{pub}\) and Bob's value \(B_{pub}\) with values of her own.
+In the plain (unauthenticated) Neutrosophic Diffie–Hellman exchange of Section 3.1, an on-path adversary Eve controls the communication channel and can replace Alice's value $A_{pub}$ and Bob's value $B_{pub}$ with values of her own.
 
 Since a bare Diffie–Hellman value carries no identity information:
 
@@ -187,39 +187,39 @@ The receiver verifies the signature against a public key obtained before the ses
 
 Three properties together prevent the attack.
 
-**(a) Eve cannot forge a valid signature.**
+#### (a) Eve cannot forge a valid signature
 
 A signature is calculated as:
 
-\[
+$$
 sig=digest^{D_U}\bmod N_U
-\]
+$$
 
 where:
 
-\[
+$$
 D_U=E_U^{-1}\bmod \varphi_s(N_U)
-\]
+$$
 
-Recovering \(D_U\) from the public key requires factoring the coordinates of \(N_U\), based on the RSA security assumption.
+Recovering $D_U$ from the public key requires factoring the coordinates of $N_U$, based on the RSA security assumption.
 
 At sufficiently large coordinate sizes, this is intended to be computationally infeasible for Eve.
 
 Therefore, Eve cannot produce a valid signature under Alice's or Bob's public key without access to the corresponding private exponent.
 
-**(b) A genuine signature cannot be replayed against a different value.**
+#### (b) A genuine signature cannot be replayed against a different value
 
 The signed digest is computed over:
 
-\[
+$$
 (session\_id,\ sender,\ receiver,\ DH\_value)
-\]
+$$
 
 Replacing the original Diffie–Hellman value changes the digest that the receiver recomputes.
 
 Consequently, a genuine signature from Alice or Bob will no longer match the substituted value, and verification will fail.
 
-**(c) Verification always targets the real owner's key.**
+#### (c) Verification always targets the real owner's key
 
 Even if Eve signs her substituted value using her own RSA key pair, Bob verifies the signature against Alice's pre-trusted public key.
 
@@ -233,11 +233,11 @@ Together, these properties ensure that a substituted Diffie–Hellman value cann
 
 | Step | Action | Outcome Under Attack |
 |---|---|---|
-| 1 | Alice sends \(A_{pub}=G^A\bmod P\), signed with \(D_{Alice}\). | Eve may intercept the message. No verification has occurred yet. |
+| 1 | Alice sends $A_{pub}=G^A\bmod P$, signed with $D_{Alice}$. | Eve may intercept the message. No verification has occurred yet. |
 | 2 | Bob verifies Alice's signature against Alice's trusted public key. | **ATTACK FAILS HERE:** A substituted or re-signed value does not verify. Bob aborts. |
-| 3 | Bob sends \(B_{pub}=G^B\bmod P\), signed with \(D_{Bob}\). | Symmetric to Step 1. |
+| 3 | Bob sends $B_{pub}=G^B\bmod P$, signed with $D_{Bob}$. | Symmetric to Step 1. |
 | 4 | Alice verifies Bob's signature against Bob's trusted public key. | **ATTACK FAILS HERE:** A substituted value is rejected. |
-| 5 | Both compute \(K=peer\_pub^{own\_secret}\bmod P\). | Reached only after successful verification. |
+| 5 | Both compute $K=peer\_pub^{own\_secret}\bmod P$. | Reached only after successful verification. |
 
 The attack fails at Step 2 (Bob verifies Alice's signature) and symmetrically at Step 4 (Alice verifies Bob's signature).
 
