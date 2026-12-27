@@ -1,6 +1,19 @@
 
 # Neutrosophic Integer Arithmetic and Authenticated Diffie–Hellman Key Exchange
 
+
+# Program Execution Commands
+
+***Part A – Neutrosophic Integer Arithmetic***
+```text
+python -u "./partA.py"  
+```
+***Part B – Authenticated Diffie–Hellman Key Exchange***
+```text
+python -u "./partB.py"  
+```
+
+
 # Part A – Neutrosophic Integer Arithmetic
 
 ## 1. Introduction
@@ -271,13 +284,63 @@ The successful verification of both signatures ensures that Alice and Bob can es
 
 ---
 
+
 # Program Execution Output
 
-**Important:** Insert the actual console output from the final program execution below. Copy it directly from the terminal without manually inventing or modifying any values.
-
+***Part A – Neutrosophic Integer Arithmetic***
 ```text
-[Paste the actual console output of the final program run here]
+A = 12 + 5I  coordinates = (mpz(12), mpz(17))
+B = 8 + 3I  coordinates = (mpz(8), mpz(11))
+
+1. Addition
+A + B = 20 + 8I
+
+2. Multiplication
+A * B = 96 + 91I
+
+3. GCD
+gcd(A, B) = 4 - 3I
+
+4. Euler's totient
+phi_s(A) = 4 + 12I
+
+5. Modular exponentiation
+A^3 mod M = 1 + 7I
+
+6. Modular inverse
+C = 3 + 2I
+N = 7 + 4I
+C^(-1) mod N = 5 + 4I
+C * C^(-1) mod N = 1 + 0I
 ```
+
+***Part B – Authenticated Diffie–Hellman Key Exchange***
+```text
+Authenticated Neutrosophic Diffie-Hellman
+using Neutrosophic RSA signatures
+
+P coordinates: (mpz(79472152832406094693602643798314882836365697848867689002319415536845655495083), mpz(95733375744987749049773872578809275320177675384516178486916473247033514049163))
+G coordinates: (mpz(2), mpz(2))
+Alice public value: 17498509998207834499516479666740329079130767710733976539620166621906437285234 - 11124522764627833745044807112960042537217413560266464240845783754030985382754I
+Bob public value: 17069857538175054132060102319229761943393581633361074209823074324872804435595 + 75719230926078331160303196897851262339168180100446829402143320548281516536505I
+Shared secret: 1217887025582858733557031247860487988086605699924887377445994329759369079126 - 743665534094139858642778880619863374575710993277768852575751105188603282009I
+Derived SHA-256 session key: a778a515d38c0bcf69902f4cfc6e355f92bcf6c1fba7ed9f88d8e952b35744ff
+
+ CORRECTNESS TESTS 
+[PASS] Alice and Bob public DH values recompute correctly.
+[PASS] RSA E*D = 1 modulo both phi coordinates.
+[PASS] Both RSA signatures verify.
+[PASS] Alice and Bob derive the same shared secret.
+[PASS] Shared secret equals g^(xy) in both coordinates.
+
+ MITM ATTACK DEMONSTRATION 
+Attacker modified Alice's DH public value.
+Bob accepts modified value: False
+[PASS] MITM modification is detected.
+Attacker changes sender identity: False
+[PASS] Sender identity is authenticated.
+```
+
 
 ---
 
